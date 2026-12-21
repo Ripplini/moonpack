@@ -23,7 +23,7 @@ Turn character artwork into desktop-pet character packs: trim transparent border
 ## 安装
 
 ```bash
-git clone https://github.com/NINI27888/moonpack.git
+git clone https://github.com/Ripplini/moonpack.git
 cd moonpack
 pip install .
 ```
