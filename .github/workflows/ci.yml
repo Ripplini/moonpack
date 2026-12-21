@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install .
+      - run: python -m unittest discover -s tests -v
+        env:
+          PYTHONPATH: src
+      - run: python examples/make_sprites.py
+      - run: moonpack pack examples/sprites/idle.png examples/sprites/thinking.png examples/sprites/working.png examples/sprites/waiting.png examples/sprites/done.png examples/sprites/error.png examples/sprites/click.png -o examples/shuishui-pack --name demo
+      - run: moonpack validate examples/shuishui-pack
